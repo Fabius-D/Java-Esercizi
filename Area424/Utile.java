@@ -87,11 +87,59 @@ public class Utile{// classe con soli metodi(la cassetta degli attrezzi).
 
     // metodo del cerca temperatura superiore di 30
     public void cercaTemperaturaSuperiore(int[] temperature){
-        for(int i = 0; i <temperature.length;i++){// cerchiamo tutte le temperature
+        for(int i = 0; i < temperature.length;i++){// cerchiamo tutte le temperature
             if (temperature[i] > 30){
                 // ho usato la stampa perche è void (quindi no si mette un contatore all'inizio)
                 System.out.println("Le temperature superiori a trenta sono all'indice: " + i);
             }
         }
+    }
+
+    // metodo del trova scorte di ossigeno critiche
+    public void cercaSerbatoiCritici(int[] ossigeno){
+        for (int i = 0; i < ossigeno.length;i++){
+            if (ossigeno[i] < 30){
+                System.out.println("Il serbatoio critico sta al % " + ossigeno[i] +  " I serbatoi critici sono all'indice : " + i);
+            }
+        }
+    }
+
+    // metodo del ricerca di un segnale
+    public void ricercaSegnale(boolean[] segnali){// array di tipo booleano(true o false)
+        boolean cercaSegnale = false;// per il momento nessun segnale cerchiamolo scorrendo l'array con un for(ciclo)
+        for (int i = 0; i < segnali.length;i++){// scorriamo tutto l'array di tipo boolean partendo dal 0 primo elemento lo zero conta
+            if (segnali[i] == true){
+                cercaSegnale = true;// lo abbiamo trovato tramite il ciclo for 
+                break;// ho messo break che significa interrompere subito perche lo abbiamo trovato non serve cercarlo oltre
+            }
+        }
+        if (cercaSegnale){
+            System.out.println("Segnale trovato");
+        } else {
+            System.out.println("Nessun segnale");
+        }
+    }
+    
+    // metodo del trova generatori
+    public int trovaGeneratori(boolean[] generatori){
+        int contatoreGeneratori = 0;
+        for (int i = 0; i < generatori.length;i++){
+            if (generatori[i] == true){
+                contatoreGeneratori++;
+            }
+        }
+        return contatoreGeneratori;
+    }
+
+    // metodo del generatore carico
+    public int generatoreCarico(int[] livello){
+        int carico = livello[0];
+        for (int i = 1; i < livello.length;i++){
+            if (livello[i] >= carico){
+                carico = livello[i];
+                System.out.println("Il generatore piu carico sta al % : " + livello[i] + " il generatore piu carico si trova all'indice : " + i);
+            }
+        }
+        return carico;
     }
 }

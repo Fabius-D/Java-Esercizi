@@ -37,6 +37,31 @@ public class Principale{
         // prova del metodo del cerca temperatura superiore
         int[] sequenza3 = {10,12,21,23,32,38,40};// sequenza di numeri interi perche è un array di interi
         ut.cercaTemperaturaSuperiore(sequenza3);// essendo void richiamiamo il metodo senza metterlo in una scatola
+
+        // prova del metodo del trova scorte di ossigeno critiche
+        int[] ossigeno = {80,90,20,75,15};
+        ut.cercaSerbatoiCritici(ossigeno);
+
+        // prova del metodo del ricarca di un segnale
+        boolean[] segnali = {false,false,false,false,true,false,false};
+        ut.ricercaSegnale(segnali);
+
+        // prova del metodo del trova generatori
+        boolean[] generatori = {false,false,false,true,true,false};
+        int generatoriAttivi = ut.trovaGeneratori(generatori);
+
+        if (generatoriAttivi >= 3){// controlliamo se almeno ci sono 3 generatori attivi
+            System.out.println("Energia sufficente");
+        } else {
+            System.out.println("Warning: energia insufficiente");
+        }
+        System.out.println(" I generatori trovati sono : " + generatoriAttivi);
+
+        // prova del metodo del generatore carico
+        int[] livello = {23,34,56,68,81,90};// l'indice 0 che abbiamo fermato dentro c'è il valore 23 come nuovo re
+        // poi l'indice 1 (34) fa il confronto con l'indice 0 (23) e dice 34 > 23 ? si allora il nuovo re è il 34 e cosi via
+        int generatoriPieni = ut.generatoreCarico(livello);// mettiamo il metodo in una scatola perche è (return)restituisce un valore
+        System.out.println("Il generatore più carico è : " + generatoriPieni + " %");
         
 
 
